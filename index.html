@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 المرجع الشامل لطلاب الطب</title>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap');
+
+        /* ====== 1. التنسيقات العامة والقاعدة ====== */
+        body {
+            font-family: 'Tajawal', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f3f8;
+            color: #2c3e50;
+            text-align: right; 
+            direction: rtl;
+        }
+
+        a { text-decoration: none; color: #007bff; }
+        
+        /* ====== 2. شريط الرأس والبحث ====== */
+        header {
+            background-color: #0d47a1; /* أزرق داكن */
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo { font-size: 2em; font-weight: 800; }
+
+        #globalSearch {
+            padding: 12px 20px;
+            width: 350px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1em;
+            text-align: right;
+            background-color: white;
+            transition: all 0.3s;
+        }
+        #globalSearch:focus { box-shadow: 0 0 0 3px #4fc3f7; }
+
+        /* ====== 3. قائمة التنقل (اختيار السنة) ====== */
+        #year-selection {
+            background-color: #ffffff;
+            padding: 15px 0;
+            display: flex;
+            justify-content: center;
+            border-bottom: 3px solid #e0e0e0;
+            flex-wrap: wrap;
+        }
+
+        #year-selection button {
+            background-color: transparent;
+            border: none;
+            padding: 12px 25px;
+            margin: 5px 10px;
+            cursor: pointer;
+            font-size: 1.15em; 
+            color: #546e7a;
+            font-weight: 700;
+        }
+
+        #year-selection button:hover { color: #0d47a1; }
+        
+        .active-year { 
+            color: #0d47a1 !important;
+            border-bottom: 4px solid #0d47a1;
+            font-weight: 800 !important;
+        }
+
+        /* ====== 4. منطقة المحتوى الرئيسية ====== */
+        main {
+            padding: 40px 20px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* تصميم الترحيب والروابط السريعة */
+        .welcome-box {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+            border-right: 6px solid #0d47a1;
+        }
+
+        .welcome-box h1 { color: #0d47a1; font-size: 2.5em; }
+
+        .quick-links { display: flex; gap: 20px; margin-top: 20px; flex-wrap: wrap; }
+
+        .quick-link-card {
+            flex-grow: 1;
+            background-color: #e3f2fd;
+            color: #0d47a1;
+            padding: 20px 30px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .quick-link-card:hover {
+            background-color: #bbdefb;
+            transform: translateY(-3px);
+        }
+
+        /* ====== 5. تصميم بطاقات المواد والشبكة ====== */
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .material-card {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            color: inherit;
+            border: 1px solid #e0e0e0;
+        }
+
+        .material-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .material-card h2 { font-size: 4em; margin-bottom: 10px; }
+
+        .material-card h3 { color: #0d47a1; font-size: 1.5em; margin-top: 0; }
+
+        /* تصميم بطاقات مصادر 3D */
+        .resource-card {
+            background-color: white;
+            border: 1px solid #c8e6c9;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .resource-card h3 { color: #388e3c; }
+
+        .resource-link {
+            background-color: #4caf50;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+        }
+
+        .resource-link:hover { background-color: #388e3c; }
+
+        .subtitle { font-size: 1.2em; color: #78909c; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">🩺 المرجع الطبي الشامل</div>
+        <input type="text" id="globalSearch" placeholder="🔍 ابحث عن مادة، سؤال، أو مصطلح..." title="خاصية البحث الفوري ستُفعّل عند ربط الموقع بالخادم">
+    </header>
+
+    <nav id="year-selection">
+        <button onclick="displayContent('home')" class="active-year">الرئيسية</button>
+        <button onclick="displayContent('year1')">السنة الأولى (العلوم الأساسية)</button>
+        <button onclick="displayContent('year2')">السنة الثانية (العلوم الأساسية المتقدمة)</button>
+        <button onclick="displayContent('clinical')">المرحلة السريرية</button>
+        <button onclick="displayContent('3d')">نماذج 3D والتشريح</button>
+    </nav>
+
+    <main id="content-area">
+        
+        <div id="home" class="content-section">
+            <div class="welcome-box">
+                <h1>أهلاً بك يا زميل! 👋</h1>
+                <p>هذا الموقع هو مرجعك المتكامل: مصادر موثوقة، بنوك أسئلة، وشروحات بالفيديو، منظمة حسب سنتك الدراسية.</p>
+                <p>يرجى اختيار **سنتك الدراسية** من القائمة أعلاه للبدء.</p>
+            </div>
+            <div class="quick-links">
+                <h2>روابط سريعة وهامة:</h2>
+                <a href="#3d" onclick="displayContent('3d')" class="quick-link-card">🌐 النماذج ثلاثية الأبعاد</a>
+                <a href="#" class="quick-link-card">❓ منتدى الأسئلة والمناقشات (قريباً)</a>
+                <a href="#" class="quick-link-card">✨ التوجيه المهني والتخصصات (قريباً)</a>
+            </div>
+        </div>
+        
+        <div id="year1" class="content-section" style="display: none;">
+            <h2>مواد السنة الأولى</h2>
+            <div id="year1-materials" class="materials-grid"></div>
+        </div>
+        
+        <div id="year2" class="content-section" style="display: none;">
+            <h2>مواد السنة الثانية</h2>
+            <div id="year2-materials" class="materials-grid"></div>
+        </div>
+        
+        <div id="clinical" class="content-section" style="display: none;">
+            <h2>مواد المرحلة السريرية</h2>
+            <div id="clinical-materials" class="materials-grid"></div>
+        </div>
+
+        <div id="3d" class="content-section" style="display: none;">
+            <h2>🌐 مكتبة النماذج ثلاثية الأبعاد (3D Visualization Hub)</h2>
+            <p class="subtitle">استكشف الهياكل التشريحية والفسيولوجية عبر مصادر موثوقة.</p>
+            <div class="materials-grid">
+                <div class="resource-card">
+                    <h3>الهيكل العظمي البشري</h3>
+                    <p>عرض تفاعلي كامل للعظام والمفاصل.</p>
+                    <a href="https://www.zygotebody.com/" target="_blank" class="resource-link">مشاهدة نموذج خارجي (مثال)</a>
+                </div>
+                <div class="resource-card">
+                    <h3>الجهاز الدوري والقلب</h3>
+                    <p>شرح مصور لدورة الدم والأوعية الرئيسية.</p>
+                    <a href="https://biodigital.com/" target="_blank" class="resource-link">مشاهدة نموذج خارجي (مثال)</a>
+                </div>
+            </div>
+        </div>
+        
+    </main>
+    
+    <script>
+        const materialsData = {
+            'year1': [
+                { name: 'التشريح (Anatomy)', icon: '🦴', link: 'https://www.teachmeanatomy.info/', target: '_blank' },
+                { name: 'الفسيولوجي (Physiology)', icon: '❤️', link: 'https://www.osmosis.org/learn/Physiology', target: '_blank' },
+                { name: 'الكيمياء الحيوية (Biochem)', icon: '🔬', link: 'https://www.khanacademy.org/science/in-in-class12-biology-india/x9d86333425f18731:in-in-biotechnology-principles-and-processes/x9d86333425f18731:biotechnology-principles-and-processes-part-1/v/biochemistry', target: '_blank' },
+                { name: 'علم الأنسجة (Histology)', icon: '🧬', link: 'http://www.histology.leeds.ac.uk/', target: '_blank' },
+                { name: 'علم الأجنة (Embryology)', icon: '👶', link: 'https://www.embryology.ch/index.html', target: '_blank' },
+                { name: 'علوم السلوك (Behavioral)', icon: '🧠', link: 'https://www.medschoolmind.com/behavioral-science/', target: '_blank' },
+                { name: 'الإحصاء الحيوي (Biostats)', icon: '📈', link: 'https://sphweb.bumc.bu.edu/otlt/MPH-Modules/BS/BS704_Biostatistics/BS704_Biostatistics_print.html', target: '_blank' },
+            ],
+            'year2': [
+                { name: 'علم الأمراض (Pathology)', icon: '🦠', link: 'https://pathoma.com/', target: '_blank' },
+                { name: 'الأدوية (Pharmacology)', icon: '💊', link: 'https://www.rxlist.com/', target: '_blank' },
+                { name: 'الأحياء الدقيقة (Microbio)', icon: '🧪', link: 'https://microbeonline.com/', target: '_blank' },
+                { name: 'المناعة (Immunology)', icon: '🛡️', link: 'https://www.microbiologybook.org/immunology/immuno-table.htm', target: '_blank' }, // الرابط النهائي المصحح
+                { name: 'علم الوراثة (Genetics)', icon: '🔬', link: 'https://www.khanacademy.org/science/biology/inheritance-and-genetics', target: '_blank' },
+                { name: 'علم الطفيليات (Parasitology)', icon: '🪱', link: 'https://www.cdc.gov/parasites/default.html', target: '_blank' },
+            ],
+            'clinical': [
+                { name: 'الباطنة العامة', icon: '👨‍⚕️', link: 'https://www.uptodate.com/home', target: '_blank' },
+                { name: 'الجراحة العامة', icon: '🔪', link: 'https://www.youtube.com/user/TheSurgeonTube/videos', target: '_blank' },
+                { name: 'طب الأطفال', icon: '🤱', link: 'https://www.aap.org/', target: '_blank' },
+                { name: 'النساء والولادة', icon: '🤰', link: 'https://www.acog.org/', target: '_blank' },
+                { name: 'الجلدية والتناسلية', icon: '✨', link: 'https://www.aad.org/public', target: '_blank' },
+                { name: 'الأشعة والتصوير', icon: '☢️', link: 'https://radiopaedia.org/', target: '_blank' },
+                { name: 'الأنف والأذن والحنجرة (ENT)', icon: '👂', link: 'https://entokey.com/', target: '_blank' },
+                { name: 'العيون (Ophthalmology)', icon: '👁️', link: 'https://eyerounds.org/', target: '_blank' },
+                { name: 'طب الطوارئ (Emergency)', icon: '🚑', link: 'https://www.emdocs.net/', target: '_blank' },
+                { name: 'الطب النفسي (Psychiatry)', icon: '🧘', link: 'https://www.psychiatry.org/', target: '_blank' },
+                { name: 'الصحة العامة وطب المجتمع', icon: '🏙️', link: 'https://www.who.int/topics/public_health/en/', target: '_blank' },
+            ]
+        };
+
+        function displayContent(sectionId) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.style.display = 'block';
+            }
+            document.querySelectorAll('#year-selection button').forEach(btn => {
+                btn.classList.remove('active-year');
+            });
+            const activeBtn = document.querySelector(`[onclick="displayContent('${sectionId}')"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('active-year');
+            }
+            if (materialsData[sectionId]) {
+                populateMaterials(sectionId);
+            }
+        }
+
+        function populateMaterials(yearId) {
+            const grid = document.getElementById(`${yearId}-materials`);
+            if (!grid) return; 
+            grid.innerHTML = ''; 
+            materialsData[yearId].forEach(material => {
+                const card = document.createElement('a');
+                card.className = 'material-card';
+                card.href = material.link; 
+                card.target = material.target || '_self'; 
+                card.innerHTML = `
+                    <h2>${material.icon}</h2>
+                    <h3>${material.name}</h3>
+                    <p>انتقال إلى مصدر خارجي موثوق</p>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        window.onload = () => {
+            document.getElementById('home').style.display = 'block'; 
+        };
+
+        document.getElementById('globalSearch').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const query = e.target.value;
+                if (query.trim() !== "") {
+                    alert(`خاصية البحث الفعلي تحتاج إلى خادم! جاري البحث عن "${query}" في المصادر...`);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
